@@ -2,8 +2,17 @@
   "name": "GreenWave Music",
   "short_name": "GreenWave",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#101010",
   "theme_color": "#101010",
-  "description": "Offline and online music player"
+  "description": "Offline and online music player",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
