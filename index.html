@@ -1,4 +1,23 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#09110e"><meta name="description" content="GreenWave Music offline player and open music discovery"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon.png" type="image/png"><link rel="apple-touch-icon" href="icons/icon.png"><meta name="color-scheme" content="dark light"><link rel="stylesheet" href="styles.css"><title>GreenWave Music V3.0</title></head><body>
+<div id="splashScreen" class="splash-screen" role="status" aria-label="Loading GreenWave Music">
+  <div class="splash-brand">
+    <div class="splash-emblem" aria-hidden="true">
+      <svg viewBox="0 0 160 160" role="presentation">
+        <circle class="splash-ring" cx="80" cy="80" r="65"/>
+        <g class="splash-bars">
+          <rect x="31" y="65" width="10" height="30" rx="5"/>
+          <rect x="49" y="48" width="10" height="64" rx="5"/>
+          <rect x="67" y="31" width="10" height="98" rx="5"/>
+          <rect x="85" y="43" width="10" height="74" rx="5"/>
+          <rect x="103" y="58" width="10" height="44" rx="5"/>
+        </g>
+      </svg>
+    </div>
+    <div class="splash-name">Green<span>Wave</span></div>
+    <div class="splash-subtitle">M U S I C</div>
+  </div>
+  <div class="splash-footer"><span class="splash-from">from</span><strong>FAZO</strong></div>
+</div>
 <div class="shell"><aside class="sidebar"><a class="brand" href="#"><span class="mark">♫</span>Green<span>Wave</span></a><p class="nav-label">YOUR SPACE</p><button class="nav active" data-view="home">⌂ Home</button><button class="nav" data-view="search">⌕ Search</button><button class="nav" data-view="library">▤ Library</button><button class="nav" data-view="liked">♥ Liked Songs</button><button class="nav" data-view="playlists">▣ Playlists</button><p class="nav-label">DISCOVER</p><button class="nav" data-view="online">◉ Online Music</button><button class="nav" data-view="explore">✧ Explore</button><div class="side-bottom"><button class="nav" data-view="settings">⚙ Settings</button><small id="storageStatus">Local library ready</small></div></aside>
 <main class="main"><header class="topbar"><div class="mobile-brand"><span class="mark">♫</span>Green<span>Wave</span></div><div class="top-left"><button class="circle" id="back">‹</button><button class="circle" id="forward">›</button></div><div class="top-right"><small>NO ACCOUNT NEEDED</small><button class="circle" id="theme">◐</button></div></header>
 <section class="view active" id="view-home"><div class="hero"><div><label>YOUR SOUND. YOUR SPACE.</label><h1>Music for<br><i>every moment.</i></h1><p>Your local collection and open music discovery, together.</p><button class="primary" id="heroImport">＋ Add your music</button><button class="ghost" data-go="online">Explore online ↗</button></div><div class="hero-disc">♫<b>GW</b></div></div><div class="section-head"><h2>Quick access</h2><button data-go="library">See all →</button></div><div class="quick-grid"><button data-go="liked">♥ <b>Liked songs</b><small id="likedCount">0 tracks</small></button><button id="quickImport">＋ <b>Import music</b><small>From your phone</small></button><button data-go="playlists">▣ <b>Playlists</b><small id="playlistCount">0 playlists</small></button><button data-go="online">◉ <b>Online music</b><small>Independent artists</small></button></div><div class="section-head"><h2>Recently played</h2></div><div id="recentList" class="track-list"></div><div class="section-head"><h2>Trending online</h2><button data-go="online">Discover →</button></div><div id="homeOnline" class="music-grid"><div class="empty">Discover open music from Audius. An API key is optional.</div></div></section>
