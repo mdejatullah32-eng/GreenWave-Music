@@ -1,0 +1,13 @@
+{
+  "name": "greenwave-music",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Local-first music player and Audius discovery PWA",
+  "scripts": {
+    "check": "node --check app.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
