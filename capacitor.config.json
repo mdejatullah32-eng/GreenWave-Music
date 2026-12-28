@@ -1,0 +1,7 @@
+{
+  "appId": "com.greenwave.music",
+  "appName": "GreenWave Music",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": { "androidScheme": "https" }
+}
