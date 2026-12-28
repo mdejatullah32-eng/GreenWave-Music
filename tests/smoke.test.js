@@ -10,13 +10,13 @@ test("main app shell includes all primary views and player", () => {
   for (const id of ["view-home", "view-search", "view-library", "view-liked", "view-playlists", "view-online", "view-explore", "view-settings", "audio", "audioFiles"]) {
     assert.match(html, new RegExp('id="' + id + '"'));
   }
-  assert.match(html, /styles\.css/);
-  assert.match(html, /app\.js/);
+  assert.match(html, /styles\\.css/);
+  assert.match(html, /app\\.js/);
 });
 
 test("app source parses and contains core capabilities", () => {
   const js = read("app.js");
-  for (const feature of ["indexedDB.open", "getTrendingTracks", "searchTracks", "MediaMetadata", "setActionHandler", "restoreBackup", "removeLocalTrack", "AudioContext"]) {
+  for (const feature of ["indexedDB.open", "getTrendingTracks", "searchOnline", "MediaMetadata", "setActionHandler", "restoreBackup", "removeLocalTrack", "AudioContext"]) {
     if (feature === "restoreBackup") assert.match(read("index.html"), /id="restoreBackup"/);
     else if (feature === "removeLocalTrack") assert.match(js, /function removeLocalTrack/);
     else if (feature === "MediaMetadata") assert.match(js, /MediaMetadata/);
@@ -36,10 +36,10 @@ test("PWA manifest references app icons", () => {
 test("service worker precaches local app shell only", () => {
   const sw = read("sw.js");
   for (const file of ["index.html", "styles.css", "app.js", "manifest.json"]) assert.ok(sw.includes(file));
-  assert.match(sw, /request\.method!=="GET"/);
+  assert.match(sw, /request\\.method!=="GET"/);
 });
 
 test("frontend does not contain an Audius bearer token", () => {
   const source = read("app.js") + read("index.html");
-  assert.doesNotMatch(source, /Bearer\s+[A-Za-z0-9._-]{20,}/i);
+  assert.doesNotMatch(source, /Bearer\\s+[A-Za-z0-9._-]{20,}/i);
 });
