@@ -1,0 +1,11 @@
+{
+  "name": "GreenWave Music",
+  "short_name": "GreenWave",
+  "description": "Offline music library and open music discovery player",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#09110e",
+  "theme_color": "#09110e",
+  "orientation": "portrait",
+  "icons": []
+}
