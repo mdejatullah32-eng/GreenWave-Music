@@ -3,7 +3,7 @@ name: Build GreenWave Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, native-android-migration]
     paths:
       - "app.js"
       - "index.html"
@@ -17,6 +17,7 @@ on:
       - "package-lock.json"
       - "capacitor.config.json"
       - "scripts/**"
+      - "tests/**"
       - "README.md"
       - ".github/workflows/android-apk.yml"
 
@@ -40,6 +41,10 @@ jobs:
           java-version: "21"
       - name: Install dependencies
         run: npm install
+      - name: Validate JavaScript and build scripts
+        run: npm run check
+      - name: Run automated tests
+        run: npm test
       - name: Prepare web assets
         run: npm run build:web
       - name: Generate Android project
@@ -48,6 +53,8 @@ jobs:
         run: npx cap sync android
       - name: Apply GreenWave Android branding
         run: node scripts/patch-android.mjs
+      - name: Install native Kotlin Media3 playback foundation
+        run: node scripts/patch-native-android.mjs
       - name: Build debug APK
         run: |
           cd android

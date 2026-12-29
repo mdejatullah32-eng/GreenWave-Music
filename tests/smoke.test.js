@@ -51,3 +51,24 @@ test("V4 home assets are included in web and Android builds", () => {
   assert.ok(sw.includes('"./v3-home.css"'));
   assert.ok(sw.includes('"./v3-home.js"'));
 });
+
+test("Android Kotlin Media3 playback supports local offline tracks", () => {
+  const native = read("scripts/patch-native-android.mjs");
+  const app = read("app.js");
+  for (const method of ["getLocalTrackUri", "beginLocalTrackUpload", "writeLocalTrackChunk", "finishLocalTrackUpload", "deleteLocalTrack", "clearLocalTracks"]) {
+    assert.ok(native.includes("fun " + method), "Missing native bridge method: " + method);
+  }
+  for (const feature of ["MediaSessionService", "ExoPlayer", "GreenWavePlaybackPlugin", "FOREGROUND_SERVICE_MEDIA_PLAYBACK"]) {
+    assert.ok(native.includes(feature), "Missing Android playback feature: " + feature);
+  }
+  assert.ok(app.includes("async function nativeLocalTrackUrl"));
+  assert.ok(app.includes("NativePlayback.writeLocalTrackChunk"));
+  assert.ok(app.includes("NativePlayback.play({url:source"));
+});
+
+test("Native playback failures retain a WebView audio fallback", () => {
+  const app = read("app.js");
+  assert.ok(app.includes("Native playback unavailable; using WebView audio"));
+  assert.ok(app.includes("audio.src=url(t)"));
+  assert.ok(app.includes("audio.src=await onlineStream(t)"));
+});
