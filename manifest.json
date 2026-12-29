@@ -9,11 +9,11 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "icons/icon.png",
-      "sizes": "180x180",
-      "type": "image/png",
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
     }
   ],
-  "version": "4.3.0"
+  "version": "4.4.0"
 }
