@@ -3,7 +3,7 @@ name: Build GreenWave Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, native-android-migration]
     paths:
       - "app.js"
       - "index.html"
