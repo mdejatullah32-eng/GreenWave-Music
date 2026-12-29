@@ -1,4 +1,4 @@
-# GreenWave Music V3.0
+# GreenWave Music V4.0
 
 GreenWave Music is a local-first music player with optional Audius open-catalog discovery. No GreenWave login is required.
 
@@ -39,7 +39,7 @@ APK output: `android/app/build/outputs/apk/debug/app-debug.apk`.
 - Online discovery uses the Audius SDK. Read-only requests can work without a key; an optional public API key may improve request limits.
 - No GreenWave account is required.
 - This first Android build is a **debug APK**, not a signed Play Store release.
-- A native Android foreground media service, guaranteed background playback, notification media controls, Android audio focus, Bluetooth media-button routing and full scoped-storage integration are **not implemented yet**. A Capacitor wrapper alone does not provide those guarantees.
+- Background playback depends on Android allowing the media foreground service and notification. Test notification permission and battery-optimization behavior on each target device.\n- Local embedded album-art extraction and full scoped-storage integration are not yet implemented.
 - Test on the target phone before relying on it. Keep original audio files backed up because clearing app data removes local IndexedDB audio.
 
 ## Audius key safety
