@@ -3,8 +3,8 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 const root = "android/app/src/main";
 const manifest = root + "/AndroidManifest.xml";
 let xml = await readFile(manifest, "utf8");
-xml = xml.replace(/<application\\b([^>]*)>/, (_, attrs) => {
-  const clean = attrs.replace(/\\sandroid:icon="[^"]*"/, "").replace(/\\sandroid:roundIcon="[^"]*"/, "");
+xml = xml.replace(/<application\b([^>]*)>/, (_, attrs) => {
+  const clean = attrs.replace(/\sandroid:icon="[^"]*"/, "").replace(/\sandroid:roundIcon="[^"]*"/, "");
   return '<application' + clean + ' android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">';
 });
 await writeFile(manifest, xml);
