@@ -62,3 +62,12 @@
 .is-playing .playing-eq i:nth-child(2){animation-delay:.14s}.is-playing .playing-eq i:nth-child(3){animation-delay:.28s}.is-playing .playing-eq i:nth-child(4){animation-delay:.42s}
 @keyframes gw-track-eq{from{height:4px;transform:translateY(3px)}to{height:17px;transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){.is-playing .playing-eq i{animation:none;height:8px}}
+
+
+/* GreenWave Spotify-style mini player: hidden until a track is selected */
+.player:not(.has-track){display:none}
+.player.has-track{display:grid}
+@media(max-width:720px){
+  .player:not(.has-track){display:none}
+  .player.has-track{display:grid}
+}
