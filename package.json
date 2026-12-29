@@ -4,7 +4,7 @@
   "private": true,
   "description": "GreenWave Music V4 - branded Android music player with background media controls",
   "scripts": {
-    "check": "node --check app.js && node --check scripts/build-web.mjs && node --check scripts/patch-android.mjs",
+    "check": "node --input-type=module --check < app.js && node --check scripts/build-web.mjs && node --check scripts/patch-android.mjs",
     "test": "node --test",
     "build:web": "node scripts/build-web.mjs",
     "android:sync": "npm run build:web && cap sync android"
