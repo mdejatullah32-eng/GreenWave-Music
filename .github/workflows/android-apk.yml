@@ -40,6 +40,10 @@ jobs:
           java-version: "21"
       - name: Install dependencies
         run: npm install
+      - name: Validate JavaScript and build scripts
+        run: npm run check
+      - name: Run automated tests
+        run: npm test
       - name: Prepare web assets
         run: npm run build:web
       - name: Generate Android project
