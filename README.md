@@ -34,13 +34,14 @@ APK output: `android/app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Android scope and limitations
 
-- The Android app is a Capacitor WebView wrapper around the existing HTML/CSS/JavaScript player.
+- The Android app is a Capacitor WebView wrapper around the HTML/CSS/JavaScript player.
 - Local audio import and IndexedDB storage remain WebView-managed.
-- Online discovery uses the Audius SDK. Read-only requests can work without a key; an optional public API key may improve request limits.
+- Embedded artwork extraction is supported when readable artwork metadata is present in an imported audio file.
+- Online discovery and streaming use Audius. Read-only requests may work without a key; an optional public API key may improve request limits.
 - No GreenWave account is required.
-- This first Android build is a **debug APK**, not a signed Play Store release.
-- Background playback depends on Android allowing the media foreground service and notification. Test notification permission and battery-optimization behavior on each target device.\n- Local embedded album-art extraction and full scoped-storage integration are not yet implemented.
-- Test on the target phone before relying on it. Keep original audio files backed up because clearing app data removes local IndexedDB audio.
+- This workflow creates a **debug APK**, not a signed Play Store release.
+- Background playback and lock-screen controls depend on Android allowing the media session, notification and battery behavior. Test on the target phone.
+- Android scoped-storage integration and a dedicated foreground playback service are not separately implemented. Keep original audio files backed up because clearing app data removes local IndexedDB audio.
 
 ## Audius key safety
 
