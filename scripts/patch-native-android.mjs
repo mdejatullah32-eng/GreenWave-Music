@@ -25,7 +25,7 @@ if (!appGradle.includes("androidx.media3:media3-exoplayer")) {
   );
 }
 if (!appGradle.includes("kotlinOptions")) {
-  appGradle += "\n\nkotlinOptions { jvmTarget = '17' }\n";
+  appGradle += "\n\ntasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach { kotlinOptions { jvmTarget = '17' } }\n";
 }
 await writeFile(rootGradlePath, rootGradle);
 await writeFile(appGradlePath, appGradle);
