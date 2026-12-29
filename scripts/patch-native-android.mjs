@@ -61,7 +61,10 @@ class GreenWavePlaybackService : MediaSessionService() {
 
     override fun onCreate() {
         super.onCreate()
-        val player = ExoPlayer.Builder(this).build()
+        val player = ExoPlayer.Builder(this).build().apply {
+            setAudioAttributes(AudioAttributes.DEFAULT, true)
+            setHandleAudioBecomingNoisy(true)
+        }
         mediaSession = MediaSession.Builder(this, player).build()
     }
 
@@ -86,6 +89,7 @@ const plugin = `package com.greenwave.music
 import android.content.ComponentName
 import android.content.Intent
 import androidx.core.content.ContextCompat
+import androidx.media3.common.AudioAttributes
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.session.MediaController
@@ -189,6 +193,9 @@ let manifest = await readFile(manifestPath, "utf8");
 if (!manifest.includes("GreenWavePlaybackService")) {
   const serviceTag = '<service android:name="com.greenwave.music.GreenWavePlaybackService" android:exported="true" android:foregroundServiceType="mediaPlayback"><intent-filter><action android:name="androidx.media3.session.MediaSessionService"/></intent-filter></service>';
   manifest = manifest.replace("</application>", serviceTag + "</application>");
+}
+if (!manifest.includes("android.permission.FOREGROUND_SERVICE")) {
+  manifest = manifest.replace("<application", '<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/><application');
 }
 if (!manifest.includes("android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK")) {
   manifest = manifest.replace("<application", '<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/><application');
