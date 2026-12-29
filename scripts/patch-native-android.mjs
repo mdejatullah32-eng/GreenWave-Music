@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 
 const appGradlePath = "android/app/build.gradle";
 const rootGradlePath = "android/build.gradle";
@@ -35,23 +35,24 @@ const kotlinDir = mainRoot + "/java/com/greenwave/music";
 await mkdir(javaDir, { recursive: true });
 await mkdir(kotlinDir, { recursive: true });
 
-const mainActivity = `package com.greenwave.music;
+const mainActivity = `package com.greenwave.music
 
-import android.os.Bundle;
-import com.getcapacitor.BridgeActivity;
+import android.os.Bundle
+import com.getcapacitor.BridgeActivity
 
-public class MainActivity extends BridgeActivity {
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        registerPlugin(GreenWavePlaybackPlugin.class);
-        super.onCreate(savedInstanceState);
+class MainActivity : BridgeActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        registerPlugin(GreenWavePlaybackPlugin::class.java)
+        super.onCreate(savedInstanceState)
     }
 }
 `;
-await writeFile(javaDir + "/MainActivity.java", mainActivity);
+await rm(javaDir + "/MainActivity.java", { force: true });
+await writeFile(kotlinDir + "/MainActivity.kt", mainActivity);
 
 const service = `package com.greenwave.music
 
+import androidx.media3.common.AudioAttributes
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
