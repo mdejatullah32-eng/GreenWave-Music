@@ -44,6 +44,8 @@ jobs:
         run: npx cap add android
       - name: Sync Android project
         run: npx cap sync android
+      - name: Apply GreenWave Android branding
+        run: node scripts/patch-android.mjs
       - name: Build debug APK
         run: |
           cd android
