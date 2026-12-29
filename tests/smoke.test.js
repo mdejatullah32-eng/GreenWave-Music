@@ -7,8 +7,8 @@ const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
 
 test("main app shell includes all primary views and player", () => {
   const html = read("index.html");
-  for (const id of ["view-home", "view-search", "view-library", "view-liked", "view-playlists", "view-online", "view-explore", "view-settings", "audio", "audioFiles"]) {
-    assert.ok(html.includes('id="' + id + '"'), "Missing app view: " + id);
+  for (const id of ["view-home", "view-search", "view-library", "view-liked", "view-playlists", "view-online", "view-explore", "view-settings", "audio", "downloadsOnly"]) {
+    assert.ok(html.includes('id="' + id + '"'), "Missing app view or control: " + id);
   }
   assert.ok(html.includes("styles.css"));
   assert.ok(html.includes("app.js"));
