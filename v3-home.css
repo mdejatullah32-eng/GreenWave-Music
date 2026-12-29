@@ -18,3 +18,11 @@
 .v3-detail-info{margin-top:25px;padding:18px;border:1px solid #ffffff18;background:#111c17;border-radius:15px}.v3-detail-info h2{font:600 19px 'Space Grotesk';margin:0 0 13px}
 .v3-detail-info p{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#a8b9ae}.v3-detail-info p b{color:#f4f8f4;text-align:right}
 @media(max-width:600px){.v3-detail-screen{padding-left:16px;padding-right:16px}.v3-detail-cover{width:min(82vw,340px)}.v3-detail-actions button{font-size:12px;padding:13px 4px}.v3-head h2{font-size:19px}.v3-card b{font-size:13px}.v3-card small{font-size:11px}}
+
+/* Larger, clearer app-wide controls */
+.nav{font-size:14px;padding:14px}.nav-label{font-size:11px}.primary,.ghost,.danger{font-size:13px;padding:13px 18px}
+.section-head h2{font-size:23px}.section-head button{font-size:13px}.page-title p{font-size:14px}
+.search input{font-size:15px}.chip{font-size:13px;padding:9px 15px}
+.track-meta b{font-size:14px}.track-meta small{font-size:12px}.track-time{font-size:12px}
+.quick-grid b{font-size:13px}.quick-grid small{font-size:11px}.icon{font-size:20px}
+.mobile-nav button{font-size:22px}.mobile-nav button small{font-size:11px}
