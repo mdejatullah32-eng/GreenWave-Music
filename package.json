@@ -1,8 +1,8 @@
 {
   "name": "greenwave-music",
-  "version": "4.0.0",
+  "version": "4.3.0",
   "private": true,
-  "description": "GreenWave Music V4 - branded Android music player with background media controls",
+  "description": "GreenWave Music V4.3 - full-screen song details, larger accessible controls and live artwork feeds",
   "scripts": {
     "check": "node --input-type=module --check < app.js && node --check v3-home.js && node --check scripts/build-web.mjs && node --check scripts/patch-android.mjs",
     "test": "node --test",
