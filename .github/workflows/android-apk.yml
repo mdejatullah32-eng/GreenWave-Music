@@ -48,6 +48,8 @@ jobs:
         run: npx cap sync android
       - name: Apply GreenWave Android branding
         run: node scripts/patch-android.mjs
+      - name: Install native Kotlin Media3 playback foundation
+        run: node scripts/patch-native-android.mjs
       - name: Build debug APK
         run: |
           cd android
