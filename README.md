@@ -58,3 +58,8 @@ npm run build:web
 ## Rights
 
 This app is a player and discovery interface, not a grant of music rights. Follow Audius terms, creator permissions and applicable law.
+
+
+## CI validation
+
+The Android workflow runs JavaScript syntax checks and the automated Node.js test suite before generating the Android debug APK.
