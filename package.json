@@ -4,7 +4,7 @@
   "private": true,
   "description": "GreenWave Music V4.4 - online discovery and offline downloads",
   "scripts": {
-    "check": "node --input-type=module --check < app.js && node --check v3-home.js && node --check spotify-refresh.js && node --check scripts/build-web.mjs && node --check scripts/patch-android.mjs",
+    "check": "node --input-type=module --check < app.js && node --check v3-home.js && node --check spotify-refresh.js && node --check scripts/build-web.mjs && node --check scripts/patch-android.mjs && node --check scripts/patch-native-android.mjs",
     "test": "node --test",
     "build:web": "node scripts/build-web.mjs",
     "android:sync": "npm run build:web && cap sync android"
