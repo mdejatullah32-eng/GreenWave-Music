@@ -1,5 +1,5 @@
 import { MediaSession as NativeMediaSession } from "@jofr/capacitor-media-session";
-import jsmediatags from "jsmediatags";
+const jsmediatags = window.jsmediatags;
 "use strict";
 const $=id=>document.getElementById(id),audio=$("audio"),DB="greenwave-v2",STORE="tracks";
 const S={db:null,local:[],online:[],current:null,queue:[],qi:-1,liked:new Set(),recent:[],playlists:[],shuffle:false,repeat:false,scope:"all",eq:null,ctx:null,lyrics:[],sleep:null,sort:true};
