@@ -20,7 +20,7 @@ async function loadHomeFeeds(){
   ["popular-song-lists","/playlists/trending",{limit:"12"},"playlist"],
   ["indian-music","/tracks/search",{query:"Indian music",limit:"12",sort_method:"relevant"},"track"],
   ["trending-community-playlists","/playlists/search",{query:"community playlist",limit:"12"},"playlist"],
-  ["ghazal-sufi","/tracks/search",{query:"Ghazal Sufi Qawwali",limit:"12"},"track"],
+  ["pakistan-popular-qawwali-songs","/tracks/search",{query:"Pakistan Qawwali Nusrat Fateh Ali Khan Rahat Fateh Ali Khan",limit:"12"},"track"],
   ["new-releases","/tracks/trending",{limit:"12",time:"week"},"track"],
   ["fresh-drops","/tracks/search",{query:"new release",limit:"12"},"track"],
   ["this-year-in-music","/tracks/search",{query:"2026 hits",limit:"12"},"track"]
