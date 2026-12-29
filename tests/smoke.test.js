@@ -32,7 +32,7 @@ test("PWA manifest references app icons", () => {
 
 test("service worker precaches local app shell only", () => {
   const sw = read("sw.js");
-  for (const file of ["index.html", "styles.css", "app.js", "manifest.json"]) assert.ok(sw.includes(file));
+  for (const file of ["index.html", "styles.css", "app.js", "manifest.webmanifest"]) assert.ok(sw.includes(file));
   assert.ok(sw.includes('request.method!=="GET"'));
 });
 
