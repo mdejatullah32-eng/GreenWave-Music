@@ -8,21 +8,21 @@ let rootGradle = await readFile(rootGradlePath, "utf8");
 
 if (!rootGradle.includes("kotlin-gradle-plugin")) {
   rootGradle = rootGradle.replace(
-    /dependencies\\s*\\{/,
-    match => match + "\\n        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.24'"
+    /dependencies\s*\{/,
+    match => match + "\n        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.24'"
   );
 }
 if (!appGradle.includes("org.jetbrains.kotlin.android")) {
-  appGradle = appGradle.replace(/plugins\\s*\\{/, match => match + "\\n    id 'org.jetbrains.kotlin.android'");
+  appGradle = appGradle.replace(/plugins\s*\{/, match => match + "\n    id 'org.jetbrains.kotlin.android'");
 }
 if (!appGradle.includes("androidx.media3:media3-exoplayer")) {
   appGradle = appGradle.replace(
-    /dependencies\\s*\\{/,
-    match => match + "\\n    implementation 'androidx.media3:media3-exoplayer:1.4.1'\\n    implementation 'androidx.media3:media3-session:1.4.1'"
+    /dependencies\s*\{/,
+    match => match + "\n    implementation 'androidx.media3:media3-exoplayer:1.4.1'\n    implementation 'androidx.media3:media3-session:1.4.1'"
   );
 }
 if (!appGradle.includes("kotlinOptions")) {
-  appGradle += "\\n\\ntasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach { kotlinOptions { jvmTarget = '17' } }\\n";
+  appGradle += "\n\ntasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach { kotlinOptions { jvmTarget = '17' } }\n";
 }
 await writeFile(rootGradlePath, rootGradle);
 await writeFile(appGradlePath, appGradle);
