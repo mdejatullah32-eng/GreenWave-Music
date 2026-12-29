@@ -6,6 +6,8 @@ on:
       - "app.js"
       - "index.html"
       - "styles.css"
+      - "v3-home.css"
+      - "v3-home.js"
       - "manifest.webmanifest"
       - "sw.js"
       - "icons/**"
