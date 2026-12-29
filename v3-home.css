@@ -41,3 +41,9 @@
 .mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr));}
 .mobile-nav button.active{color:#36df82}
 @media(max-width:720px){.v3-welcome{padding:13px 0 16px}.v3-welcome h1{font-size:25px}.v3-actions{gap:4px}.v3-actions button{width:35px;height:35px;font-size:16px}.v3-hero-banner{min-height:175px;padding:18px 16px}.v3-hero-copy{max-width:75%}.v3-hero-copy h2{font-size:26px}.v3-hero-visual{right:-5px;width:120px;height:120px;font-size:58px}.v3-cards{grid-auto-columns:132px;gap:10px}.v3-premium{margin:12px 0;padding:22px 17px}.v3-premium-features{grid-template-columns:1fr;gap:9px}.v3-premium-features article{padding:14px;display:grid;grid-template-columns:30px 1fr;align-items:center}.v3-premium-features small{grid-column:2}.mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr));}}
+
+/* Explore genres with clear use-cases */
+.genre-grid button{display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.genre-grid button b{font:700 16px 'Space Grotesk'}
+.genre-grid button small{font:500 11px/1.45 'DM Sans',sans-serif;color:#ffffffc9}
+@media(max-width:600px){.genre-grid button{height:112px;padding:13px}.genre-grid button b{font-size:14px}.genre-grid button small{font-size:10px}}
