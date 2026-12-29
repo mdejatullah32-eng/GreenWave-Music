@@ -174,6 +174,18 @@ class GreenWavePlaybackPlugin : Plugin() {
     }
 
     @PluginMethod
+    fun getState(call: PluginCall) {
+        connect(call) { player ->
+            val state = com.getcapacitor.JSObject()
+            state.put("isPlaying", player.isPlaying)
+            state.put("positionMs", player.currentPosition.coerceAtLeast(0L))
+            state.put("durationMs", if (player.duration > 0L) player.duration else 0L)
+            state.put("ended", player.playbackState == androidx.media3.common.Player.STATE_ENDED)
+            call.resolve(state)
+        }
+    }
+
+    @PluginMethod
     fun stop(call: PluginCall) {
         connect(call) { it.stop(); call.resolve() }
     }
