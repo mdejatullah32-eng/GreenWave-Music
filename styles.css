@@ -45,3 +45,20 @@
 @media(min-width:721px){.fp-art{width:min(42vh,390px)}}
 @media(max-height:650px){.fp-art{width:min(48vh,270px);margin:12px 0 18px}.fp-seek{margin-top:18px}.fp-controls{margin-top:10px}.fp-controls .fp-play{width:56px;height:56px}}
 @media(prefers-reduced-motion:reduce){.full-player{transition:none}}
+
+/* GreenWave search suggestions and idle player cleanup */
+.search-suggestions{max-width:700px;margin:9px 0 14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);display:flex;flex-wrap:wrap;gap:7px}
+.search-suggestions[hidden]{display:none}
+.suggestion-heading{width:100%;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.7px;margin:0 0 3px}
+.search-suggestions>button{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:10px;background:#ffffff08;color:var(--text);padding:9px 12px;text-align:left;font-size:12px}
+.search-suggestions>button>span:first-child{color:var(--green);font-size:16px}
+.search-suggestions>button b,.search-suggestions>button small{display:block}
+.search-suggestions>button small{color:var(--muted);font-size:10px;margin-top:3px}
+.suggestion-empty{font-size:12px;color:var(--muted);padding:8px}
+.player:not(.has-track) .now{visibility:hidden}
+.playing-eq{display:inline-flex;align-items:center;gap:3px;height:18px;margin-left:8px;vertical-align:middle}
+.playing-eq i{display:block;width:3px;height:5px;border-radius:4px;background:var(--green);transform-origin:center;opacity:.45}
+.is-playing .playing-eq i{opacity:1;animation:gw-track-eq .62s ease-in-out infinite alternate}
+.is-playing .playing-eq i:nth-child(2){animation-delay:.14s}.is-playing .playing-eq i:nth-child(3){animation-delay:.28s}.is-playing .playing-eq i:nth-child(4){animation-delay:.42s}
+@keyframes gw-track-eq{from{height:4px;transform:translateY(3px)}to{height:17px;transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.is-playing .playing-eq i{animation:none;height:8px}}
