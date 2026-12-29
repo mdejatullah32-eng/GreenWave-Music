@@ -1,6 +1,10 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 
 const root = "android/app/src/main";
+const gradlePath = "android/app/build.gradle";
+let gradle = await readFile(gradlePath, "utf8");
+gradle = gradle.replace(/versionCode\s+\d+/, "versionCode 43").replace(/versionName\s+"[^"]+"/, 'versionName "4.3.0"');
+await writeFile(gradlePath, gradle);
 const manifest = root + "/AndroidManifest.xml";
 let xml = await readFile(manifest, "utf8");
 for (const permission of ["android.permission.FOREGROUND_SERVICE", "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK", "android.permission.WAKE_LOCK", "android.permission.POST_NOTIFICATIONS"]) {
