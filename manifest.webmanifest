@@ -6,7 +6,7 @@
   "display": "standalone",
   "background_color": "#101010",
   "theme_color": "#101010",
-  "description": "Offline and online music player",
+  "description": "GreenWave Music V4.3 - online discovery and offline downloads",
   "icons": [
     {
       "src": "./icon.svg",
@@ -14,5 +14,6 @@
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "version": "4.3.0"
 }
