@@ -12,6 +12,8 @@ test("main app shell includes all primary views and player", () => {
   }
   assert.ok(html.includes("styles.css"));
   assert.ok(html.includes("app.js"));
+  assert.ok(html.includes("v3-home.css"));
+  assert.ok(html.includes("v3-home.js"));
 });
 
 test("app source parses and contains core capabilities", () => {
@@ -39,4 +41,13 @@ test("service worker precaches local app shell only", () => {
 test("frontend does not contain an Audius bearer token", () => {
   const source = read("app.js") + read("index.html");
   assert.doesNotMatch(source, /Bearer\\s+[A-Za-z0-9._-]{20,}/i);
+});
+
+test("V4 home assets are included in web and Android builds", () => {
+  const build = read("scripts/build-web.mjs");
+  const sw = read("sw.js");
+  assert.ok(build.includes('"v3-home.css"'));
+  assert.ok(build.includes('cp("v3-home.js", "www/v3-home.js")'));
+  assert.ok(sw.includes('"./v3-home.css"'));
+  assert.ok(sw.includes('"./v3-home.js"'));
 });
