@@ -165,6 +165,17 @@ class GreenWavePlaybackPlugin : Plugin() {
     }
 
     @PluginMethod
+    fun setVolume(call: PluginCall) {
+        val requested = call.getDouble("volume")
+        if (requested == null || requested.isNaN()) {
+            call.reject("volume must be a number between 0 and 1.")
+            return
+        }
+        val volume = requested.coerceIn(0.0, 1.0).toFloat()
+        connect(call) { player -> player.volume = volume; call.resolve() }
+    }
+
+    @PluginMethod
     fun seekTo(call: PluginCall) {
         val position = call.getLong("positionMs")
         if (position == null || position < 0L) {
