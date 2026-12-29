@@ -3,6 +3,10 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 const root = "android/app/src/main";
 const manifest = root + "/AndroidManifest.xml";
 let xml = await readFile(manifest, "utf8");
+for (const permission of ["android.permission.FOREGROUND_SERVICE", "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK", "android.permission.WAKE_LOCK", "android.permission.POST_NOTIFICATIONS"]) {
+  const tag = '<uses-permission android:name="' + permission + '"/>';
+  if (!xml.includes(permission)) xml = xml.replace("<application", tag + "<application");
+}
 xml = xml.replace(/<application\b([^>]*)>/, (_, attrs) => {
   const clean = attrs.replace(/\sandroid:icon="[^"]*"/, "").replace(/\sandroid:roundIcon="[^"]*"/, "");
   return '<application' + clean + ' android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">';
