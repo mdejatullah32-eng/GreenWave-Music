@@ -1,6 +1,6 @@
 # GreenWave Music V4.0
 
-GreenWave Music is a local-first music player with optional Audius open-catalog discovery. No GreenWave login is required.
+GreenWave Music is an online-first music player with Audius streaming and creator-enabled offline downloads. Downloaded audio and its cover art are saved on this device for offline listening. No GreenWave login is required.
 
 ## Build an Android APK from your phone
 
@@ -35,9 +35,9 @@ APK output: `android/app/build/outputs/apk/debug/app-debug.apk`.
 ## Android scope and limitations
 
 - The Android app is a Capacitor WebView wrapper around the HTML/CSS/JavaScript player.
-- Local audio import and IndexedDB storage remain WebView-managed.
+- Audius streaming requires an internet connection. Tracks can be downloaded only when the creator allows downloads; downloaded audio and cached cover art are stored in IndexedDB for offline playback.
 - Embedded artwork extraction is supported when readable artwork metadata is present in an imported audio file.
-- Online discovery and streaming use Audius. Read-only requests may work without a key; an optional public API key may improve request limits.
+- Online discovery and streaming use Audius. Streaming requires internet; creator-enabled downloads can be played offline. Read-only requests may work without a key; an optional public API key may improve request limits.
 - No GreenWave account is required.
 - This workflow creates a **debug APK**, not a signed Play Store release.
 - Background playback and lock-screen controls depend on Android allowing the media session, notification and battery behavior. Test on the target phone.
