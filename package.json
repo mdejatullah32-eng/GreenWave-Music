@@ -15,7 +15,8 @@
   "dependencies": {
     "@capacitor/android": "^6.2.1",
     "@capacitor/core": "^6.2.1",
-    "@jofr/capacitor-media-session": "^4.0.0"
+    "@jofr/capacitor-media-session": "^4.0.0",
+    "jsmediatags": "^3.9.7"
   },
   "devDependencies": {
     "@capacitor/cli": "^6.2.1",
