@@ -5,6 +5,7 @@ const files = [
   "index.html",
   "styles.css",
   "v3-home.css",
+  "spotify-refresh.css",
   "manifest.webmanifest",
   "sw.js"
 ];
@@ -21,4 +22,5 @@ await build({
   outfile: "www/app.js"
 });
 await cp("v3-home.js", "www/v3-home.js");
-console.log("Prepared GreenWave V4 web assets, home experience and native media-session bridge in www/");
+await cp("spotify-refresh.js", "www/spotify-refresh.js");
+console.log("Prepared GreenWave web assets, Spotify-inspired interface and native media-session bridge in www/");
