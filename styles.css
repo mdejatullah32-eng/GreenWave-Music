@@ -30,3 +30,5 @@
 .splash-screen{min-height:100dvh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 .music-cover img,.art img,.now-art img{display:block;width:100%;height:100%;object-fit:cover}
 .music-cover img{aspect-ratio:1}
+
+.music-cover:empty::before,.art:empty::before,.now-art:empty::before{content:'♫';color:var(--green);font-size:1.25em}
