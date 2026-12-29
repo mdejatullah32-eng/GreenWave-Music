@@ -17,6 +17,7 @@ on:
       - "package-lock.json"
       - "capacitor.config.json"
       - "scripts/**"
+      - "tests/**"
       - "README.md"
       - ".github/workflows/android-apk.yml"
 
