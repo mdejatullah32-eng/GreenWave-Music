@@ -1,12 +1,12 @@
 {
-  "name": "GreenWave Music",
-  "short_name": "GreenWave",
+  "name": "Ten Music",
+  "short_name": "Ten Music",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#101010",
   "theme_color": "#101010",
-  "description": "GreenWave Music V4.4 - online discovery and offline downloads",
+  "description": "Ten Music V4.4 - online discovery and offline downloads",
   "icons": [
     {
       "src": "./icons/icon.svg",
@@ -15,5 +15,5 @@
       "purpose": "any maskable"
     }
   ],
-  "version": "4.4.0"
+  "version": "4.6.0"
 }
