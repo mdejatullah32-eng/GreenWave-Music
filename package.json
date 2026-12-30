@@ -1,8 +1,8 @@
 {
   "name": "greenwave-music",
-  "version": "4.6.0",
+  "version": "4.7.0",
   "private": true,
-  "description": "Ten Music V4.4 - online discovery and offline downloads",
+  "description": "Ten Music V4.7 - online discovery and offline downloads",
   "scripts": {
     "check": "node --input-type=module --check < app.js && node --check v3-home.js && node --check spotify-refresh.js && node --check scripts/build-web.mjs && node --check scripts/patch-android.mjs",
     "test": "node --test",
