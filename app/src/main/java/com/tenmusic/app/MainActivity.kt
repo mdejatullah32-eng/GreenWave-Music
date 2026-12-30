@@ -68,8 +68,24 @@ class MainActivity:AppCompatActivity(){
   refreshOffline()
  }
  private fun connectPlayer(){
-  val future=MediaController.Builder(this,SessionToken(this,ComponentName(this,PlaybackService::class.java))).buildAsync()
-  future.addListener({player=future.get()},MoreExecutors.directExecutor())
+  val future=try {
+   MediaController.Builder(this,SessionToken(this,ComponentName(this,PlaybackService::class.java))).buildAsync()
+  } catch(error:Exception) {
+   status.text="Audio player could not start. Please reopen the app."
+   return
+  }
+  future.addListener({
+   try {
+    if(isFinishing || isDestroyed) {
+     MediaController.releaseFuture(future)
+    } else {
+     player=future.get()
+     status.text="Ready to play music."
+    }
+   } catch(error:Exception) {
+    status.text="Audio player unavailable. You can still browse music."
+   }
+  },MoreExecutors.directExecutor())
  }
  private fun search(query:String){
   status.text="Searching music…"
