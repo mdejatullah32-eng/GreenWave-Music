@@ -26,7 +26,7 @@ if (!gradle.includes("kotlin-android")) {
     throw new Error("Could not locate Android application plugin declaration.");
   }
 }
-gradle = gradle.replace(/versionCode\\s+\\d+/, "versionCode 45").replace(/versionName\\s+"[^"]+"/, 'versionName "4.5.0"');
+gradle = gradle.replace(/versionCode\s+\d+/, "versionCode 45").replace(/versionName\s+"[^"]+"/, 'versionName "4.5.0"');
 await writeFile(gradlePath, gradle);
 
 const kotlinDir = root + "/java/com/greenwave/music";
@@ -64,8 +64,8 @@ for (const permission of ["android.permission.FOREGROUND_SERVICE", "android.perm
   if (!xml.includes(permission)) xml = xml.replace("<application", tag + "<application");
 }
 xml = xml.replace(/android:name="[^"]*MainActivity"/, 'android:name=".MainActivity"');
-xml = xml.replace(/<application\\b([^>]*)>/, (_, attrs) => {
-  const clean = attrs.replace(/\\sandroid:icon="[^"]*"/, "").replace(/\\sandroid:roundIcon="[^"]*"/, "");
+xml = xml.replace(/<application\b([^>]*)>/, (_, attrs) => {
+  const clean = attrs.replace(/\sandroid:icon="[^"]*"/, "").replace(/\sandroid:roundIcon="[^"]*"/, "");
   return '<application' + clean + ' android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">';
 });
 await writeFile(manifest, xml);
