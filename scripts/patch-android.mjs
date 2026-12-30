@@ -27,9 +27,14 @@ if (!gradle.includes("kotlin-android")) {
   }
 }
 if (!gradle.includes("kotlinOptions")) {
-  const androidBlockEnd = gradle.lastIndexOf("\n}");
-  if (androidBlockEnd < 0) throw new Error("Could not locate app Gradle android block.");
-  gradle = gradle.slice(0, androidBlockEnd) + "\n    kotlinOptions {\n        jvmTarget = '17'\n    }" + gradle.slice(androidBlockEnd);
+  // Place Kotlin compiler options immediately inside the Android DSL block.
+  // Appending near the file's final brace can put this DSL at project scope.
+  const androidBlock = gradle.match(/\bandroid\s*\{/);
+  if (!androidBlock || androidBlock.index === undefined) {
+    throw new Error("Could not locate app Gradle android block.");
+  }
+  const insertAt = androidBlock.index + androidBlock[0].length;
+  gradle = gradle.slice(0, insertAt) + "\n    kotlinOptions {\n        jvmTarget = '17'\n    }" + gradle.slice(insertAt);
 }
 gradle = gradle.replace(/versionCode\s+\d+/, "versionCode 45").replace(/versionName\s+"[^"]+"/, 'versionName "4.5.0"');
 await writeFile(gradlePath, gradle);
