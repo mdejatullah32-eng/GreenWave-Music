@@ -39,11 +39,11 @@ if (!gradle.includes("kotlinOptions")) {
 gradle = gradle.replace(/versionCode\s+\d+/, "versionCode 46").replace(/versionName\s+"[^"]+"/, 'versionName "4.6.0"');
 await writeFile(gradlePath, gradle);
 
-const kotlinDir = root + "/java/com/tenmusic/music";
+const kotlinDir = root + "/java/com/greenwave/music";
 await mkdir(kotlinDir, { recursive: true });
-const javaDir = root + "/java/com/tenmusic/music";
+const javaDir = root + "/java/com/greenwave/music";
 await rm(javaDir + "/MainActivity.java", { force: true });
-const kotlinActivity = `package com.tenmusic.music
+const kotlinActivity = `package com.greenwave.music
 
 import android.graphics.Color
 import android.os.Bundle
