@@ -1,4 +1,4 @@
-name: Build GreenWave Android APK
+name: Build Ten Music Android APK
 
 on:
   workflow_dispatch:
@@ -46,7 +46,7 @@ jobs:
         run: npx cap add android
       - name: Sync Android project
         run: npx cap sync android
-      - name: Apply GreenWave Android branding
+      - name: Apply Ten Music Android branding
         run: node scripts/patch-android.mjs
       - name: Build debug APK
         run: |
@@ -56,7 +56,7 @@ jobs:
       - name: Upload installable debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: GreenWave-Music-Android-debug
+          name: Ten Music-Music-Android-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
