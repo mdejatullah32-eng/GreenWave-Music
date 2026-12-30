@@ -27,7 +27,7 @@ test("app source parses and contains core capabilities", () => {
 
 test("PWA manifest references app icons", () => {
   const manifest = JSON.parse(read("manifest.webmanifest"));
-  assert.equal(manifest.name, "GreenWave Music");
+  assert.equal(manifest.name, "Ten Music");
   assert.ok(manifest.icons.length >= 1);
   for (const icon of manifest.icons) assert.ok(fs.existsSync(path.join(root, icon.src)));
 });
