@@ -1,64 +1,43 @@
 name: Build Ten Music Android APK
-
 on:
   workflow_dispatch:
   push:
+    paths: ["app/**", "*.gradle.kts", "gradle.properties", ".github/workflows/android-apk.yml"]
+  pull_request:
     branches: [main]
-    paths:
-      - "app.js"
-      - "index.html"
-      - "styles.css"
-      - "v3-home.css"
-      - "v3-home.js"
-      - "manifest.webmanifest"
-      - "sw.js"
-      - "icons/**"
-      - "package.json"
-      - "package-lock.json"
-      - "capacitor.config.json"
-      - "scripts/**"
-      - "README.md"
-      - ".github/workflows/android-apk.yml"
-
+    paths: ["app/**", "*.gradle.kts", "gradle.properties", ".github/workflows/android-apk.yml"]
 permissions:
   contents: read
-
 jobs:
-  android-debug:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Setup Java
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: "21"
-      - name: Install dependencies
-        run: npm install
-      - name: Validate app
-        run: npm run check && npm test
-      - name: Prepare web assets
-        run: npm run build:web
-      - name: Generate Android project
-        run: npx cap add android
-      - name: Sync Android project
-        run: npx cap sync android
-      - name: Apply Ten Music Android branding
-        run: node scripts/patch-android.mjs
-      - name: Build debug APK
+          java-version: "17"
+      - name: Locate Android SDK manager and install SDK 36
+        shell: bash
         run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
-      - name: Upload installable debug APK
-        uses: actions/upload-artifact@v4
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$(find "$SDK_ROOT" -type f -name sdkmanager -print -quit)"
+          if [ -z "$SDKMANAGER" ]; then
+            echo "::error::Android sdkmanager was not found under $SDK_ROOT"
+            find "$SDK_ROOT" -maxdepth 4 -type d -print || true
+            exit 1
+          fi
+          echo "Using SDK manager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" --install "platforms;android-36" "build-tools;36.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.13"
+      - name: Compile native Android app
+        run: gradle --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v4
         with:
           name: Ten-Music-Android-debug
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
+          path: app/build/outputs/apk/debug/app-debug.apk
           retention-days: 14
