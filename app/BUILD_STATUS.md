@@ -1,2 +1,2 @@
 # Native rebuild
-Initial Kotlin foundation. Build validation pending.
+Kotlin foundation plus creator-authorized offline downloads. CI validation pending.
