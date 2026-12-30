@@ -1,6 +1,6 @@
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
 android {
- namespace="com.tenmusic.app"; compileSdk=35
+ namespace="com.tenmusic.app"; compileSdk=36
  defaultConfig {
   applicationId="com.tenmusic.app"; minSdk=26; targetSdk=35; versionCode=1; versionName="1.0.0"
   buildConfigField("String","SUPABASE_URL","\"https://csjyizkbqjkekjzvgnwu.supabase.co\"")
