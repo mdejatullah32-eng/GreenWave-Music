@@ -48,7 +48,24 @@ jobs:
           gradle-version: "8.13"
 
       - name: Compile native Kotlin app
-        run: gradle --no-daemon --stacktrace assembleDebug
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle --no-daemon --console=plain --stacktrace assembleDebug > build.log 2>&1 || {
+            echo "::group::Gradle failure summary"
+            grep -n -E '(^e: | error:|FAILURE:|What went wrong:|Execution failed for task|Unresolved reference|Could not resolve|Compilation error)' build.log | tail -n 120 || tail -n 120 build.log
+            echo "::endgroup::"
+            exit 1
+          }
+
+      - name: Upload build diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ten-Music-build-diagnostics
+          path: build.log
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
