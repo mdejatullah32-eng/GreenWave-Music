@@ -36,21 +36,21 @@ if (!gradle.includes("kotlinOptions")) {
   const insertAt = androidBlock.index + androidBlock[0].length;
   gradle = gradle.slice(0, insertAt) + "\n    kotlinOptions {\n        jvmTarget = '17'\n    }" + gradle.slice(insertAt);
 }
-gradle = gradle.replace(/versionCode\s+\d+/, "versionCode 45").replace(/versionName\s+"[^"]+"/, 'versionName "4.5.0"');
+gradle = gradle.replace(/versionCode\s+\d+/, "versionCode 46").replace(/versionName\s+"[^"]+"/, 'versionName "4.6.0"');
 await writeFile(gradlePath, gradle);
 
-const kotlinDir = root + "/java/com/greenwave/music";
+const kotlinDir = root + "/java/com/tenmusic/music";
 await mkdir(kotlinDir, { recursive: true });
-const javaDir = root + "/java/com/greenwave/music";
+const javaDir = root + "/java/com/tenmusic/music";
 await rm(javaDir + "/MainActivity.java", { force: true });
-const kotlinActivity = `package com.greenwave.music
+const kotlinActivity = `package com.tenmusic.music
 
 import android.graphics.Color
 import android.os.Bundle
 import com.getcapacitor.BridgeActivity
 
 /**
- * Native Android entry point for GreenWave Music.
+ * Native Android entry point for Ten Music Music.
  * The existing web experience remains inside Capacitor while Android
  * lifecycle and system-bar behavior are owned by Kotlin.
  */
@@ -83,9 +83,9 @@ for (const dir of ["res/drawable", "res/mipmap-anydpi-v26", "res/values"]) {
   await mkdir(root + "/" + dir, { recursive: true });
 }
 const foreground = '<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><path android:fillColor="#10291D" android:pathData="M0,0h108v108h-108z"/><path android:strokeColor="#35ED89" android:strokeWidth="7" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" android:pathData="M13,54h11l6,-14l9,28l10,-38l11,48l10,-32l7,8h11"/><path android:fillColor="#EFFFF5" android:pathData="M51,51h6v6h-6z"/></vector>';
-await writeFile(root + "/res/drawable/ic_greenwave_foreground.xml", foreground);
-const adaptive = '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/greenwave_icon_bg"/><foreground android:drawable="@drawable/ic_greenwave_foreground"/></adaptive-icon>';
+await writeFile(root + "/res/drawable/ic_tenmusic_foreground.xml", foreground);
+const adaptive = '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/tenmusic_icon_bg"/><foreground android:drawable="@drawable/ic_tenmusic_foreground"/></adaptive-icon>';
 await writeFile(root + "/res/mipmap-anydpi-v26/ic_launcher.xml", adaptive);
 await writeFile(root + "/res/mipmap-anydpi-v26/ic_launcher_round.xml", adaptive);
-await writeFile(root + "/res/values/greenwave_colors.xml", '<resources><color name="greenwave_icon_bg">#07130D</color></resources>');
-console.log("GreenWave 4.5 Kotlin Android entry point and launcher branding applied.");
+await writeFile(root + "/res/values/tenmusic_colors.xml", '<resources><color name="tenmusic_icon_bg">#07130D</color></resources>');
+console.log("Ten Music 4.5 Kotlin Android entry point and launcher branding applied.");
