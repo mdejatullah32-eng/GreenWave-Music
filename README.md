@@ -10,7 +10,7 @@ Clean Kotlin Android rebuild. The legacy app remains preserved on `main`.
 - GitHub Actions debug APK build.
 
 ## Build
-Open Actions on branch `ten-music-rebuild`, run **Build Ten Music Android APK**, then download `Ten-Music-Android-debug` after a successful run.
+Open Actions on branch `ten-music-native`, run **Build Ten Music Android APK**, then download `Ten-Music-Android-debug` after a successful run.
 
 ## Requirements
 Android API 26+, JDK 17, Gradle 8.13, Android SDK 35.
