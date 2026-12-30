@@ -1,4 +1,4 @@
-# GreenWave Music V4.0
+# Ten Music V4.7
 
 GreenWave Music is an online-first music player with Audius streaming and creator-enabled offline downloads. Downloaded audio and its cover art are saved on this device for offline listening. No GreenWave login is required.
 
@@ -12,7 +12,7 @@ This repository includes a Capacitor Android wrapper and a GitHub Actions workfl
 4. Tap **Run workflow**, select the `main` branch, then confirm.
 5. Wait for the run to finish successfully.
 6. Open that run and find **Artifacts**.
-7. Download `GreenWave-Music-Android-debug`, extract the ZIP, and install `app-debug.apk`.
+7. Download `Ten-Music-Android-debug`, extract the ZIP, and install `app-debug.apk`.
 8. If Android asks, allow installation from the browser or file manager you used.
 
 The workflow creates the Android project, packages the current app files, builds the APK, and retains the artifact for 14 days.
