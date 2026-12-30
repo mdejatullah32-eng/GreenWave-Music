@@ -40,6 +40,8 @@ jobs:
           java-version: "21"
       - name: Install dependencies
         run: npm install
+      - name: Validate app
+        run: npm run check && npm test
       - name: Prepare web assets
         run: npm run build:web
       - name: Generate Android project
@@ -56,7 +58,7 @@ jobs:
       - name: Upload installable debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: Ten Music-Music-Android-debug
+          name: Ten-Music-Android-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
