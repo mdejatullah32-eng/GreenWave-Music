@@ -27,9 +27,9 @@ if (!gradle.includes("kotlin-android")) {
   }
 }
 if (!gradle.includes("kotlinOptions")) {
-  const androidBlockEnd = gradle.lastIndexOf("\\n}");
+  const androidBlockEnd = gradle.lastIndexOf("\n}");
   if (androidBlockEnd < 0) throw new Error("Could not locate app Gradle android block.");
-  gradle = gradle.slice(0, androidBlockEnd) + "\\n    kotlinOptions {\\n        jvmTarget = '17'\\n    }" + gradle.slice(androidBlockEnd);
+  gradle = gradle.slice(0, androidBlockEnd) + "\n    kotlinOptions {\n        jvmTarget = '17'\n    }" + gradle.slice(androidBlockEnd);
 }
 gradle = gradle.replace(/versionCode\s+\d+/, "versionCode 45").replace(/versionName\s+"[^"]+"/, 'versionName "4.5.0"');
 await writeFile(gradlePath, gradle);
@@ -42,7 +42,6 @@ const kotlinActivity = `package com.greenwave.music
 
 import android.graphics.Color
 import android.os.Bundle
-import android.view.View
 import com.getcapacitor.BridgeActivity
 
 /**
